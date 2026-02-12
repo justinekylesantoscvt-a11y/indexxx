@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+<title>The Story | Justine Filipino Cuisine</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@200;400;600&family=Barlow+Condensed:wght@300;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet"/>
+
+<style>
+:root {
+  --gold: #d4af37; /* Metallic Gold */
+  --gold-light: #f4e0af;
+  --dark-bg: #050505;
+  --glass: rgba(15, 15, 15, 0.85);
+  --transition-smooth: all 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+/* CINEMATIC BACKGROUND */
+#video-bg {
+  position: fixed;
+  top: 0; left: 0;
+  min-width: 100%; min-height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  opacity: 0.4;
+  filter: grayscale(30%) brightness(40%);
+}
+.video-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: radial-gradient(circle at center, transparent 0%, var(--dark-bg) 100%);
+  z-index: -1;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: var(--dark-bg);
+  color: #e0e0e0;
+  overflow-x: hidden;
+  letter-spacing: 0.5px;
+}
+
+/* LUXURY NAVIGATION */
+.header_section {
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+  padding: 20px 0;
+  transition: var(--transition-smooth);
+}
+
+.navbar-brand {
+  font-family: 'Cinzel', serif;
+  font-size: 1.6rem;
+  letter-spacing: 4px;
+  color: #fff !important;
+}
+
+.nav-link {
+  font-weight: 400 !important;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  margin: 0 20px;
+  position: relative;
+  transition: 0.3s;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  width: 0; height: 1px;
+  bottom: -5px; left: 0;
+  background: var(--gold);
+  transition: 0.4s;
+}
+
+.nav-link:hover::after { width: 100%; }
+.nav-link:hover { color: var(--gold) !important; }
+
+/* THE PROFESSIONAL BUTTON */
+.btn-gold-action {
+  background: var(--gold);
+  color: #000 !important;
+  font-weight: 700;
+  border-radius: 0; /* Sharp edges look more professional than rounds */
+  padding: 14px 40px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  border: 1px solid var(--gold);
+  transition: var(--transition-smooth);
+  margin-left: 25px; /* Spacing */
+}
+
+.btn-gold-action:hover {
+  background: transparent;
+  color: var(--gold) !important;
+  box-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+  transform: translateY(-3px);
+}
+
+.cart-icon {
+  color: #fff;
+  font-size: 1.2rem;
+  margin-right: 30px;
+  transition: 0.3s;
+}
+
+/* CONTENT SECTIONS */
+.section-title {
+  font-family: 'Cinzel', serif;
+  font-size: 4rem;
+  background: linear-gradient(to right, var(--gold-light), var(--gold), var(--gold-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 20px;
+}
+
+.history_section {
+  background: transparent;
+  padding: 120px 0;
+}
+
+.story-container {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 80px 60px;
+  border-radius: 4px; /* Minimalist rounding */
+}
+
+.value-card {
+  background: rgba(255, 255, 255, 0.01);
+  padding: 50px 30px;
+  transition: var(--transition-smooth);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  height: 100%;
+}
+
+.value-card:hover {
+  background: rgba(212, 175, 55, 0.05);
+  border-color: var(--gold);
+  transform: translateY(-15px);
+}
+
+.value-card i {
+  font-size: 2rem;
+  color: var(--gold);
+  margin-bottom: 25px;
+  display: block;
+}
+
+.founder-quote {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  line-height: 1.4;
+  color: #fff;
+  border-left: 2px solid var(--gold);
+  padding-left: 40px;
+  margin: 80px 0;
+  font-style: italic;
+}
+
+/* BUTTON SPACING FOR BOTTOM ACTIONS */
+.cta-group {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  margin-top: 60px;
+}
+
+footer {
+  background: #000;
+  padding: 100px 0;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+.tiny-gold-text {
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 5px;
+  font-size: 0.7rem;
+  display: block;
+  margin-bottom: 10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<video autoplay loop muted playsinline id="video-bg">
+  <source src="pinoy.mp4" type="video/mp4">
+</video>
+<div class="video-overlay"></div>
+
+<header class="header_section sticky-top">
+  <div class="container">
+    <nav class="navbar navbar-expand-lg px-0">
+      <a class="navbar-brand" href="index.html">JUSTINE</a>
+
+      <button class="navbar-toggler text-white" type="button" data-toggle="collapse" data-target="#navContent">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navContent">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="menu.html">Menu</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html" style="color: var(--gold) !important;">The Story</a></li>
+          <li class="nav-item"><a class="nav-link" href="book.html">Reservations</a></li>
+        </ul>
+
+        <div class="d-flex align-items-center ml-lg-4">
+          <a href="cart.html" class="cart-icon">
+            <i class="fas fa-shopping-cart"></i>
+          </a>
+          <a href="order.html" class="btn btn-gold-action">Order Online</a>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="history_section">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <span class="tiny-gold-text">A Culinary Journey</span>
+      <h2 class="section-title">The Heritage of Taste</h2>
+      <p class="lead text-muted col-md-8 mx-auto">Where ancestral recipes meet the precision of modern Filipino artistry.</p>
+    </div>
+
+    <div class="story-container" data-aos="zoom-in" data-aos-delay="200">
+        <h3 class="font-serif italic mb-4" style="font-family:'Playfair Display';">Our Origin</h3>
+        <p class="mb-4" style="font-size: 1.1rem; font-weight: 300;">
+          Founded by Justine, our sanctuary was born from the aromatic memories of a grandmother’s kitchen—an era where <span style="color: var(--gold); font-weight: 600;">Lutong Bahay</span> was a sacred ritual of love. Today, we bridge the gap between the rustic hearth and the global stage.
+        </p>
+
+        <div class="founder-quote" data-aos="fade-left">
+          "We do not simply cook food. We curate emotions, preserve culture, and honor the silent labor of generations."
+        </div>
+    </div>
+
+    <div class="text-center mt-5 pt-5 mb-5" data-aos="fade-up">
+        <span class="tiny-gold-text">The Foundation</span>
+        <h3 class="section-title" style="font-size: 2.5rem;">Culinary Pillars</h3>
+    </div>
+
+    <div class="row text-center">
+      <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="value-card">
+          <i class="fas fa-leaf"></i>
+          <h4 class="luxury-text" style="font-family:'Cinzel';">Authenticity</h4>
+          <p class="small text-muted">Utilizing rare heirloom grains and regional fermentation techniques.</p>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="value-card">
+          <i class="fas fa-heart"></i>
+          <h4 class="luxury-text" style="font-family:'Cinzel';">Hospitality</h4>
+          <p class="small text-muted">A modern interpretation of <i>Bayanihan</i>—where every guest is family.</p>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="300">
+        <div class="value-card">
+          <i class="fas fa-utensils"></i>
+          <h4 class="luxury-text" style="font-family:'Cinzel';">Innovation</h4>
+          <p class="small text-muted">Progressive execution with deep respect for traditional flavor profiles.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-group">
+      <a href="menu.html" class="btn btn-gold-action" style="margin:0;" data-aos="fade-right">Explore The Menu</a>
+      <a href="book.html" class="btn btn-gold-action" style="background:transparent; color:var(--gold)!important; margin:0;" data-aos="fade-left">Secure A Table</a>
+    </div>
+  </section>
+</main>
+
+<footer class="text-center">
+  <div class="container">
+    <h2 class="navbar-brand mb-4">JUSTINE</h2>
+    <p class="text-muted luxury-text" style="letter-spacing: 5px;">PRIVATE DINING &bull; CULINARY ARTS &bull; MANILA</p>
+    <div class="my-5">
+        <a href="#" class="text-white mx-3 opacity-5"><i class="fab fa-instagram fa-lg"></i></a>
+        <a href="#" class="text-white mx-3 opacity-5"><i class="fab fa-facebook-f fa-lg"></i></a>
+    </div>
+    <p class="small text-muted">&copy; 2026 Justine Filipino Cuisine. Crafted for the Modern Epicurean.</p>
+  </div>
+</footer>
+
+<script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+<script>
+  // Initialize Animations
+  AOS.init({
+    duration: 1000,
+    once: true,
+  });
+
+  // Shrink Nav on Scroll
+  $(window).scroll(function() {
+    if ($(this).scrollTop() > 50) {
+      $('.header_section').css('padding', '10px 0');
+    } else {
+      $('.header_section').css('padding', '20px 0');
+    }
+  });
+</script>
+
+</body>
+</html>

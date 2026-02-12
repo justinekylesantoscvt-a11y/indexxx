@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <title>Reservations | Justine Filipino Cuisine</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Playfair+Display:ital,wght@0,700;1,700&family=Montserrat:wght@200;400;600&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet" />
+
+  <style>
+    :root {
+      --gold: #d4af37;
+      --gold-light: #f4e0af;
+      --dark-bg: #050505;
+      --glass: rgba(10, 10, 10, 0.85);
+      --transition-smooth: all 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--dark-bg);
+      color: #e0e0e0;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* --- FULL PAGE VIDEO FIX --- */
+    .video-background-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      overflow: hidden;
+    }
+
+    #video-bg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.35; /* Darker for better form visibility */
+      filter: grayscale(20%) contrast(110%);
+    }
+
+    .video-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at center, transparent 0%, var(--dark-bg) 100%);
+      z-index: -1;
+    }
+
+    /* --- LUXURY NAVIGATION --- */
+    .header_section {
+      background: var(--glass);
+      backdrop-filter: blur(25px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+      padding: 25px 0;
+      transition: var(--transition-smooth);
+    }
+
+    .navbar-brand {
+      font-family: 'Cinzel', serif;
+      font-size: 1.6rem;
+      letter-spacing: 6px;
+      color: #fff !important;
+      text-transform: uppercase;
+    }
+
+    .nav-link {
+      color: #fff !important;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin: 0 15px;
+      transition: 0.3s;
+      opacity: 0.8;
+    }
+
+    .nav-link:hover { opacity: 1; color: var(--gold) !important; }
+
+    /* --- THE SIGNATURE BUTTONS --- */
+    .btn-gold-action {
+      background: var(--gold) !important;
+      color: #000 !important;
+      border-radius: 0;
+      padding: 15px 40px !important; /* Professional large padding */
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      border: 1px solid var(--gold) !important;
+      transition: var(--transition-smooth);
+      margin-left: 25px; 
+    }
+
+    .btn-gold-action:hover {
+      background: transparent !important;
+      color: var(--gold) !important;
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(212, 175, 55, 0.2);
+    }
+
+    /* --- BOOKING SECTION CONTENT --- */
+    .section-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      letter-spacing: 8px;
+      background: linear-gradient(to right, #fff, var(--gold), #fff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 15px;
+    }
+
+    .book_section { padding: 120px 0; }
+
+    .form_container {
+      background: rgba(255, 255, 255, 0.02);
+      backdrop-filter: blur(10px);
+      padding: 60px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: var(--transition-smooth);
+    }
+
+    .form_container:hover {
+      border-color: var(--gold);
+      box-shadow: 0 0 40px rgba(212, 175, 55, 0.1);
+    }
+
+    .form-control {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: white !important;
+      height: 60px;
+      border-radius: 0;
+      margin-bottom: 30px;
+      transition: 0.4s;
+      padding-left: 20px;
+      letter-spacing: 1px;
+    }
+
+    .form-control:focus {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: var(--gold);
+      box-shadow: none;
+    }
+
+    .map_container {
+      height: 100%;
+      min-height: 500px;
+      border: 1px solid rgba(212, 175, 55, 0.1);
+      filter: grayscale(1) invert(0.9) brightness(0.8);
+      transition: 1.5s ease;
+    }
+
+    .map_container:hover { filter: grayscale(0) invert(0) brightness(1); }
+
+    .tiny-gold-text {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 10px;
+      font-size: 0.7rem;
+      display: block;
+      margin-bottom: 20px;
+    }
+
+    footer {
+      background: rgba(0,0,0,0.9);
+      padding: 100px 0;
+      border-top: 1px solid rgba(212, 175, 55, 0.1);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="video-background-container">
+    <video autoplay loop muted playsinline id="video-bg">
+      <source src="resto.mp4" type="video/mp4">
+    </video>
+    <div class="video-overlay"></div>
+  </div>
+
+  <header class="header_section sticky-top">
+    <div class="container">
+      <nav class="navbar navbar-expand-lg px-0">
+        <a class="navbar-brand" href="index.html">JUSTINE</a>
+        
+        <button class="navbar-toggler text-white" type="button" data-toggle="collapse" data-target="#navContent">
+          <i class="fas fa-bars"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navContent">
+          <ul class="navbar-nav ml-auto align-items-center">
+            <li class="nav-item"><a class="nav-link" href="index.html">Collection</a></li>
+            <li class="nav-item"><a class="nav-link" href="menu.html">Menu</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">The Story</a></li>
+            <li class="nav-item"><a class="nav-link" href="book.html" style="color: var(--gold) !important; opacity: 1;">Reservations</a></li>
+            <li class="nav-item"><a href="order.html" class="btn btn-gold-action">Order Online</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <section class="book_section">
+    <div class="container">
+      <div class="text-center mb-5 pb-4" data-aos="fade-up">
+        <span class="tiny-gold-text">Exquisite Experiences</span>
+        <h2 class="section-title">Secure Your Table</h2>
+        <p class="text-muted col-md-6 mx-auto" style="letter-spacing: 1px; font-weight: 200;">Discover refined Filipino gastronomy in an atmosphere curated for the world's most discerning palates.</p>
+      </div>
+
+      <div class="row no-gutters">
+        <div class="col-md-6" data-aos="fade-right" data-aos-delay="200">
+          <div class="form_container">
+            <form action="">
+              <div class="row">
+                <div class="col-lg-12">
+                  <input type="text" class="form-control" placeholder="Full Name" />
+                </div>
+                <div class="col-lg-6">
+                  <input type="text" class="form-control" placeholder="Phone Number" />
+                </div>
+                <div class="col-lg-6">
+                  <input type="email" class="form-control" placeholder="Email Address" />
+                </div>
+                <div class="col-lg-12">
+                  <select class="form-control">
+                    <option value="" disabled selected>Party Size</option>
+                    <option>2 Guests</option>
+                    <option>4 Guests</option>
+                    <option>6 Guests</option>
+                    <option>Private Event (10+)</option>
+                  </select>
+                </div>
+                <div class="col-lg-12">
+                  <input type="date" class="form-control">
+                </div>
+              </div>
+              <button type="submit" class="btn btn-gold-action btn-block ml-0 mt-4" style="font-size: 0.9rem; padding: 20px !important;">Request Reservation</button>
+            </form>
+          </div>
+        </div>
+        <div class="col-md-6" data-aos="fade-left" data-aos-delay="400">
+          <div class="map_container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15456.467384666495!2d120.9822!3d14.5995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTTCsDM1JzU4LjIiTiAxMjDCsDU4JzU1LjkiRQ!5e0!3m2!1sen!2sph!4v1625000000000!5m2!1sen!2sph" 
+              width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="text-center">
+    <div class="container">
+      <h2 class="navbar-brand mb-4">JUSTINE</h2>
+      <p class="text-muted text-uppercase" style="letter-spacing: 8px; font-size: 0.65rem;">Manila &bull; Cebu &bull; London</p>
+      <div class="mt-5 mb-5 d-flex justify-content-center">
+        <a href="#" class="text-white mx-4 opacity-50 transition-03"><i class="fab fa-facebook-f fa-lg"></i></a>
+        <a href="#" class="text-white mx-4 opacity-50 transition-03"><i class="fab fa-instagram fa-lg"></i></a>
+      </div>
+      <p class="small text-muted mt-5 opacity-40" style="letter-spacing: 2px;">&copy; 2026 JUSTINE FILIPINO CUISINE.</p>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script>
+    // Slower, smoother AOS reveal
+    AOS.init({ duration: 1500, once: true });
+
+    $(window).scroll(function() {
+      if ($(this).scrollTop() > 100) {
+        $('.header_section').css({
+          'padding': '12px 0',
+          'background': 'rgba(5, 5, 5, 0.95)'
+        });
+      } else {
+        $('.header_section').css({
+          'padding': '25px 0',
+          'background': 'rgba(5, 5, 5, 0.85)'
+        });
+      }
+    });
+  </script>
+
+</body>
+</html>
